@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Publikum</title>
+<link href="schriften.css" rel="stylesheet">
+<link href="folie.css" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}body{display:flex;align-items:center;justify-content:center;cursor:none}#b{width:min(100vw,177.78vh)}
+#tipp{position:fixed;bottom:10px;width:100%;text-align:center;color:#888;font:14px sans-serif}:fullscreen #tipp{display:none}</style></head>
+<body><div id="b"></div><div id="tipp">Dieses Fenster auf den Beamer ziehen und einmal hineinklicken (Vollbild).</div>
+<script src="folie.js"></script>
+<script>
+const kanal = new BroadcastChannel('predigt');
+kanal.onmessage = e => { if (e.data.zeige !== undefined) document.getElementById('b').replaceChildren(folie(e.data.zeige)); };
+kanal.postMessage({ hallo: true });
+document.onclick = () => document.documentElement.requestFullscreen();
+</script></body></html>

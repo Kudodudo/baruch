@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baruch</title>
+<link href="schriften.css" rel="stylesheet">
+<link href="folie.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template-rows:1fr auto;background:#262524;color:#F1E7D6;font:15px/1.4 Nunito,sans-serif;overflow:hidden}
+header{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;background:#1d1c1bf2;box-shadow:0 8px 24px #0009;translate:0 -110%;visibility:hidden;transition:translate .35s cubic-bezier(.22,1,.36,1),visibility .35s}
+header.offen,header:has(#geraet:not(:empty)){translate:0 0;visibility:visible}
+#griff{position:fixed;top:0;left:50%;translate:-50% 0;z-index:90;background:#6B4F30;color:#FFFAF5;border-radius:0 0 10px 10px;padding:1px 22px 3px;font:500 11px Oswald,sans-serif;letter-spacing:.18em}
+#griff.an::before{content:'●';color:#FF6B61;margin-right:6px}
+button,label.b,select{font:600 14px Nunito,sans-serif;background:#6B4F30;color:#FFFAF5;border:0;border-radius:12px;padding:9px 14px;cursor:pointer}
+button.an{background:#C9B08A;color:#262524}
+meter{width:110px}
+#geraet{color:#C9B08A;max-width:360px}
+main{display:grid;grid-template-columns:1fr 340px;min-height:0}
+#buehne{position:relative;overflow:hidden}
+.karte{position:absolute;left:0;top:0;padding:0;border:0;background:none;border-radius:8px;cursor:pointer;transition:left .8s cubic-bezier(.22,1,.36,1),top .8s cubic-bezier(.22,1,.36,1),width .8s cubic-bezier(.22,1,.36,1),scale .2s;box-shadow:0 14px 40px #0009}
+.karte .folie{border-radius:8px;pointer-events:none}
+.karte:not(.benutzt){animation:schweben 7s ease-in-out infinite}
+.karte.klein{animation:none;box-shadow:0 -3px 10px #0007;filter:brightness(.93)}
+.karte.klein.benutzt{filter:brightness(.55)}
+.karte.klein:hover,.karte.klein:focus-visible{filter:none}
+.karte.klein .schild{display:none}
+.karte:hover,.karte:focus-visible{opacity:1!important;z-index:60!important}
+.karte.klein:hover,.karte.klein:focus-visible{scale:2}
+.karte.rechts{transform-origin:right center}.karte.links{transform-origin:left center}
+/* Unterwegs: oben drüber und unberührbar, sonst vergrößert sie sich unter der Maus und hakt */
+.karte.fliegt{pointer-events:none;z-index:45!important}
+.karte.treffer{outline:4px solid #C9B08A}
+.karte.naechste{outline:2px dashed #C9B08A}
+.schild{position:absolute;left:0;top:-13px;background:#C9B08A;color:#262524;font:600 13px Oswald,sans-serif;letter-spacing:.1em;padding:2px 9px;border-radius:5px}
+@keyframes schweben{50%{translate:0 -8px}}
+aside{border-left:1px solid #ffffff22;padding:12px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+h2{margin:0;font:500 14px Oswald,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#C9B08A}
+.vers{background:#FFFAF5;color:#393838;border:0;border-radius:10px;padding:12px 14px;text-align:left;font-weight:400;flex:none}
+.vers b{display:block;font:600 21px Oswald,sans-serif;text-transform:uppercase;color:#6B4F30}
+.vers em{font-style:normal;font-size:12px;color:#8C6B45}
+#publikum{position:fixed;left:calc((100vw - 340px) / 2);translate:-50% 0;bottom:44px;width:min(520px,62vh,(100vw - 340px) * .48);outline:3px solid #E5342B;box-shadow:0 0 12px 4px #E5342Ba6,0 0 30px 9px #E5342B4d;border-radius:4px;z-index:50}
+#publikum span{position:absolute;top:-28px;left:0;right:0;text-align:center;font:600 13px Oswald,sans-serif;letter-spacing:.14em;color:#FF6B61;text-shadow:0 0 8px #000}
+#publikum .pfeil{position:absolute;top:50%;translate:0 -50%;width:42px;height:64px;padding:0;font:300 40px/1 Oswald,sans-serif}
+#publikum .pfeil:disabled{opacity:.35;cursor:default}
+#vers-zurueck{right:calc(100% + 16px)}#vers-weiter{left:calc(100% + 16px)}
+footer{padding:8px 16px;color:#B9B4AC;white-space:nowrap;overflow:hidden;direction:rtl;text-align:left}
+dialog{background:#393838;color:#F1E7D6;border:0;border-radius:14px;padding:20px;width:min(520px,92vw)}
+dialog::backdrop{background:#000a}
+#wortform{display:flex;flex-direction:column;gap:10px}
+#wortform label{display:flex;flex-direction:column;gap:4px;font-size:13px}
+#wortform input,#wortform textarea{font:16px Nunito,sans-serif;padding:8px;border:0;border-radius:8px;background:#FFFAF5;color:#393838}
+.weg{position:absolute;right:-8px;top:-12px;width:24px;height:24px;border-radius:50%;background:#6B4F30;color:#FFFAF5;font:16px/24px sans-serif;text-align:center}
+@media(prefers-reduced-motion:reduce){header{transition:none}.karte{animation:none!important;transition:none}}
+</style></head><body>
+<button id="griff" aria-label="Menü zeigen">MENÜ</button>
+<header>
+<button id="hoeren">Mithören</button>
+<select id="mik" title="Mikrofon"></select><meter id="pegel" min="0" max="1" value="0"></meter><span id="geraet"></span>
+<span style="flex:1"></span>
+<select id="filter" title="Wie großzügig werden Verse vorgeschlagen?">
+<option value="streng">Vorschläge: wenige</option><option value="normal">Vorschläge: normal</option><option value="viele">Vorschläge: viele</option>
+</select>
+<select id="ausgabe" title="Bibelübersetzung"><option value="elb">Elberfelder</option><option value="lut">Luther 1912</option></select>
+<button id="wortknopf">Wortfolie</button>
+<label class="b">Folien laden<input id="datei" type="file" accept=".pptx,.key,.pdf,.jpg,.jpeg,.png" multiple hidden></label>
+<button id="fenster">Publikumsfenster</button><button id="schwarz">Schwarz</button><button id="neu">Von vorn</button>
+</header>
+<main><div id="buehne"></div><aside><h2>Versvorschläge</h2><div id="verse" style="display:contents"></div></aside></main>
+<footer><bdi id="gehoert">Noch nichts gehört.</bdi></footer>
+<dialog id="wortdialog"><form method="dialog" id="wortform">
+<h2>Neue Wortfolie</h2>
+<label>Wort in Umschrift<input name="um" required placeholder="Plērōma"></label>
+<label>Griechisch oder Hebräisch<input name="orig" required placeholder="πλήρωμα" dir="auto"></label>
+<label>Bedeutung<input name="sinn" required placeholder="Fülle"></label>
+<label>Erklärung (Begriffe in „Anführungszeichen“ werden fett)<textarea name="text" rows="4" required></textarea></label>
+<div><button value="ok">Folie anlegen</button> <button value="nein" formnovalidate>Abbrechen</button></div>
+</form></dialog>
+<div id="publikum"><span>BEIM PUBLIKUM</span><div id="live"></div>
+<button id="vers-zurueck" class="pfeil" title="Vers davor (Pfeil hoch)" aria-label="Vers davor" disabled>‹</button><button id="vers-weiter" class="pfeil" title="Nächster Vers (Pfeil runter)" aria-label="Nächster Vers" disabled>›</button></div>
+<script src="erkennung.js"></script>
+<script src="klang.js"></script><script src="folie.js"></script><script src="app.js"></script>
+</body></html>

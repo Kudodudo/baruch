@@ -1,0 +1,24 @@
+Baruch auf dem Windows-PC
+
+Baruch hört beim Predigen mit, schlägt Bibelverse und deine Folien vor und zeigt sie auf dem Beamer.
+
+SO GEHT'S
+1. Die ZIP-Datei mit Rechtsklick "Alle extrahieren" auspacken, z. B. nach Dokumente.
+2. Im Ordner "Baruch starten.bat" doppelklicken.
+   Warnt Windows: "Weitere Informationen" und dann "Trotzdem ausführen".
+3. Beim ersten Mal lädt Baruch selbst, was fehlt (Internet nötig; etwa 500 MB,
+   mit NVIDIA-Grafikkarte etwa 2,4 GB). Rückfragen von Windows mit Ja bestätigen.
+4. Chrome öffnet sich. "Mithören" klicken und das Mikrofon erlauben.
+   (Die obere Leiste kommt, wenn du mit der Maus ganz nach oben gehst.)
+
+Danach reicht die Verknüpfung "Baruch" auf dem Schreibtisch. Das schwarze Fenster offen lassen.
+
+BEAMER
+Windows-Taste + P -> "Erweitern". In Baruch "Publikumsfenster" klicken, das Fenster
+auf den Beamer ziehen und einmal hineinklicken (Vollbild).
+
+FOLIEN
+"Folien laden": PowerPoint (wenn PowerPoint installiert ist), PDF oder Bilder.
+
+KLAPPT ETWAS NICHT?
+Claude helfen lassen: siehe "PROMPT fuer Claude.txt".

@@ -1,0 +1,22 @@
+(Alles unter der Linie kopieren und in Claude Code einfügen: Claude-App am PC, Reiter "Code",
+dort den ausgepackten Ordner "Baruch" wählen.)
+-------------------------------------------------------------------------------
+Richte mir die App "Baruch" in diesem Ordner auf meinem Windows-PC ein, sodass sie in Chrome läuft.
+Ich bin kein Techniker: mach so viel wie möglich selbst und frag mich nur, wenn es nicht anders geht.
+Erklär kurz und auf Deutsch, was du tust.
+
+Aufbau: "Baruch starten.bat" ruft start.ps1 auf. einrichten.ps1 lädt Python, die Pakete pypdfium2 und
+pillow, whisper.cpp (whisper-server.exe) und ein Sprachmodell nach werkzeug/. app/server.py liefert die
+Seite auf http://localhost:8766 und startet whisper-server auf Port 8767.
+
+Aufgabe:
+1. Lies LIESMICH.txt, start.ps1 und einrichten.ps1. Dieses Paket wurde am Mac gebaut und noch nie unter
+   Windows getestet; rechne also mit kleinen Fehlern und behebe sie.
+2. Starte die Einrichtung und installiere, was fehlt (auch Google Chrome, falls nicht vorhanden).
+3. Prüfe: Die Seite lädt, das Mikrofon geht, gesprochene Sätze wie "Johannes drei Vers sechzehn"
+   erscheinen als Versvorschlag, und eine PDF- und eine PowerPoint-Datei lassen sich laden.
+4. Miss, wie lange ein Abschnitt von etwa 8 Sekunden zum Erkennen braucht. Dauert es länger als
+   4 Sekunden, nimm ein kleineres oder quantisiertes Modell oder eine schnellere whisper.cpp-Fassung
+   (BLAS, Grafikkarte) und trage sie in werkzeug/einstellungen.json ein. Ist es sehr schnell und das
+   Modell klein, probiere das größere "large-v3-turbo" (genauer).
+5. Alles soll nur auf diesem PC laufen (127.0.0.1). Kein Autostart beim Anmelden.

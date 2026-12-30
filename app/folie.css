@@ -1,0 +1,25 @@
+/* Folien, gleich auf beiden Bildschirmen. Maße nach eigener Vorlage */
+.folie{position:relative;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;color:#683A10;text-align:left;
+  background:radial-gradient(ellipse 34% 62% at 93% 94%,#F0CCA6 0%,#F0CCA600 100%),linear-gradient(176deg,#FFFDFB 0%,#FDF8F2 38%,#FAECDD 74%,#F6DDC5 100%)}
+.folie img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+/* Block beginnt wie in der Vorlage bei knapp einem Drittel; lange Texte rücken bis 14 % nach oben */
+.folie .in{position:absolute;left:14.6cqw;right:13cqw;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:1.2cqw}
+.folie p{margin:0;font:italic 200 5.75cqw/1.26 Oswald,sans-serif;font-stretch:normal}
+.folie h3{margin:0;font:italic 200 8cqw/1.05 Oswald,sans-serif}
+.folie small{align-self:flex-end;margin:4.6cqw 1.2cqw 0 0;font:italic 400 3.7cqw/1 'EB Garamond',Georgia,serif;letter-spacing:.015em}
+
+/* Wort-Folie (Griechisch/Hebräisch), nach eigener Vorlage */
+.folie .wort{position:absolute;inset:0;font-family:'Libre Bodoni',Didot,serif;text-align:center}
+.wort>*{position:absolute;left:0;right:0;margin:0}
+.wort .oben{top:9.6cqw;font-size:2.75cqw;line-height:4cqw;white-space:nowrap}
+.wort .oben em{font-size:3.8cqw}
+.wort .paar{top:17cqw;height:11.8cqw;display:flex;justify-content:center;align-items:center;gap:4.2cqw;font:italic 400 9cqw/1 'EB Garamond',Georgia,serif;white-space:nowrap}
+.wort .strich{width:.55cqw;height:11.6cqw;border-radius:1cqw;background:#B8B4AF}
+.wort .original{color:#DBD0C8}
+.wort .original[dir=rtl]{font-family:'Frank Ruhl Libre','EB Garamond',serif;font-style:normal}
+.wort .paar>.strich+.original{margin-left:-2.9cqw}
+.wort .erkl{top:32.8cqw;left:12cqw;right:12cqw;font-size:2.8cqw;line-height:3.8cqw;text-wrap:balance}
+.folie .wort p{font-family:'Libre Bodoni',Didot,serif;font-style:normal;font-weight:400}
+.folie .wort .oben{font-size:2.75cqw;line-height:4cqw}
+.folie .wort .erkl{font-size:2.8cqw;line-height:3.8cqw}
+.folie .wort b{font-weight:700}

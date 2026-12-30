@@ -1,0 +1,16 @@
+# Nur ausdrücklich Freigegebenes: erst alles ausschließen, dann einzeln erlauben
+/*
+!/.gitignore
+!/README.md
+!/LIZENZEN.md
+!/app/
+!/mac/
+!/windows/
+!/tests/
+# Eigene Folien, geschützter Bibeltext, persönliche Notizen
+/app/folien/
+/app/bibel/*
+!/app/bibel/deu1912_vpl.zip
+/app/UMBAU.md
+.DS_Store
+__pycache__/

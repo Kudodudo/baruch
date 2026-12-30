@@ -1,0 +1,14 @@
+Baruch – Einrichtung auf einem anderen Mac
+
+Voraussetzungen: Mac mit Apple-Chip (M1 oder neuer), macOS 15 oder neuer, etwa 4 GB freier Speicher,
+für PowerPoint- und Keynote-Dateien die App "Keynote" (kostenlos im App Store). PDF und Bilder gehen ohne.
+
+1. Baruch.zip doppelklicken und aus dem Ordner "Baruch" in den Ordner "Programme" ziehen.
+2. Baruch öffnen. Der Mac warnt, weil die App nicht bei Apple registriert ist:
+   "Fertig" klicken, dann Systemeinstellungen > Datenschutz & Sicherheit > unten "Dennoch öffnen".
+3. Beim ersten Start richtet die App ein, was fehlt (nur einmal, mit Internet):
+   - "Command Line Tools" von Apple: im Fenster auf "Installieren" klicken, danach die App neu öffnen.
+   - Sprachmodell (1,6 GB): auf "Laden" klicken.
+4. Auf "Mithören" klicken und das Mikrofon erlauben.
+
+Danach läuft die App ohne Internet. Beenden mit cmd+Q, dann läuft nichts mehr im Hintergrund.

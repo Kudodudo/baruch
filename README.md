@@ -2,6 +2,8 @@
 
 Baruch hört beim Predigen oder Vortragen mit, schlägt passende Bibelverse und eigene Folien vor und zeigt sie mit einem Klick auf dem zweiten Bildschirm. Die Spracherkennung (Whisper) läuft auf dem eigenen Rechner, es wird nichts in eine Cloud geschickt. Die Oberfläche und die Erkennung sind auf Deutsch.
 
+![Baruch: oben die nächste Folie, unten das Bild beim Publikum, rechts die Versvorschläge](docs/screenshot.jpg)
+
 ## Herunterladen
 Die fertigen Pakete stehen unter [Releases](../../releases/latest).
 

@@ -214,10 +214,12 @@ function zeichneVerse() {
 }
 
 // ---------- Zuhören ----------
+// Whisper erfindet bei Stille gern ganze Sätze oder plappert seinen Hinweistext nach
+const ERFUNDEN = /^(kapitel und vers|predigt über die bibel.*|bis zum nächsten mal|(vielen dank|danke) (für.s|fürs) (zuschauen|zuhören)|vielen dank|tschüss)[.!? …]*$|^www\.|untertitel|amara\.org/i;
+const ohneErfundenes = t => (t.match(/[^.!?]+[.!?…]*/g) || []).map(s => s.trim()).filter(s => !ERFUNDEN.test(s)).join(' ');
 function verarbeite(text) {
-  text = text.replace(/\[.*?\]|\(.*?\)|\*[^*]*\*/g, '').replace(/\s+/g, ' ').trim();
-  // Whisper erfindet bei Stille gern solche Sätze
-  if (!text || /untertitel|vielen dank für.s zuschauen|amara\.org/i.test(text)) return;
+  text = ohneErfundenes(text.replace(/\[.*?\]|\(.*?\)|\*[^*]*\*/g, '').replace(/\s+/g, ' ').trim());
+  if (!text) return;
   gehoert.push(text);
   $('#gehoert').textContent = gehoert.slice(-4).join(' ');
   const stellen = Bibel.find(gehoert.slice(-2).join(' ')).filter(r => Bibel.find(text).includes(r) || !Bibel.find(gehoert.at(-2) || '').includes(r));
@@ -276,7 +278,7 @@ async function start() {
   ctx.createMediaStreamSource(stream).connect(proc);
   proc.connect(ctx.destination);
   const name = stream.getAudioTracks()[0].label, seit = Date.now();
-  let stueck = [], vorlauf = [], spricht = false, still = 0, grund = 0.004, jemals = false;
+  let stueck = [], vorlauf = [], spricht = false, still = 0, laute = 0, grund = 0.004, jemals = false;
   proc.onaudioprocess = e => {
     const a = new Float32Array(e.inputBuffer.getChannelData(0));
     const laut = Math.sqrt(a.reduce((s, v) => s + v * v, 0) / a.length), dauer = a.length / 16000;
@@ -287,14 +289,15 @@ async function start() {
     if (!stimme) grund = grund * 0.95 + laut * 0.05;
     if (!spricht) {
       vorlauf.push(a); if (vorlauf.length > 3) vorlauf.shift();
-      if (stimme) { spricht = true; stueck = [...vorlauf]; still = 0; }
+      if (stimme) { spricht = true; stueck = [...vorlauf]; still = 0; laute = dauer; }
       return;
     }
     stueck.push(a);
     still = stimme ? 0 : still + dauer;
+    if (stimme) laute += dauer;
     const lang = stueck.length * dauer;
     // Schnitt an der Sprechpause, spätestens nach 9 Sekunden
-    if ((still > 0.6 && lang > 1.2) || lang > 9) { sende(stueck); spricht = false; vorlauf = []; stueck = []; }
+    if ((still > 0.6 && lang > 1.2) || lang > 9) { if (laute > 0.35) sende(stueck); spricht = false; vorlauf = []; stueck = []; }
   };
   ton = { stop() { proc.onaudioprocess = null; if (spricht) sende(stueck); stream.getTracks().forEach(t => t.stop()); ctx.close(); $('#pegel').value = 0; $('#geraet').textContent = ''; } };
   $('#hoeren').textContent = 'Stopp'; $('#hoeren').classList.add('an'); $('#griff').classList.add('an');

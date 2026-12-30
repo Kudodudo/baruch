@@ -14,7 +14,6 @@ DATEN = os.path.abspath(os.environ.get('PREDIGT_DATEN') or '.')
 FOLIEN = os.path.join(DATEN, 'folien')
 AKTUELL = os.path.join(FOLIEN, 'aktuell.json')
 HOSTS = (f'localhost:{PORT}', f'127.0.0.1:{PORT}')
-PROMPT = 'Predigt über die Bibel: Johannes, Römer, Psalm, Korinther, Mose, Jesaja, Hebräer, Matthäus, Kolosser, Offenbarung. Kapitel und Vers.'
 A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
 P = '{http://schemas.openxmlformats.org/presentationml/2006/main}'
 R = '{http://schemas.openxmlformats.org/officeDocument/2006/relationships}'
@@ -114,7 +113,8 @@ def lies_bilder(bilder):
 
 def whisper(wav):
     grenze = uuid.uuid4().hex
-    felder = {'language': 'de', 'response_format': 'json', 'prompt': PROMPT, 'temperature': '0'}
+    # Bewusst ohne Hinweistext ('prompt'): bei Stille oder Rauschen plappert Whisper ihn nach
+    felder = {'language': 'de', 'response_format': 'json', 'temperature': '0'}
     body = b''.join(f'--{grenze}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in felder.items())
     body += f'--{grenze}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()
     body += wav + f'\r\n--{grenze}--\r\n'.encode()
